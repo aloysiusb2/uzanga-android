@@ -1,0 +1,27 @@
+{
+  "packageId": "com.uzanga.pos",
+  "host": "app.uzangapos.co.ke",
+  "name": "Uzanga POS",
+  "launcherName": "Uzanga",
+  "display": "standalone",
+  "orientation": "default",
+  "themeColor": "#4E46D7",
+  "navigationColor": "#F7F7FB",
+  "backgroundColor": "#F7F7FB",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://app.uzangapos.co.ke/icon-512.png",
+  "maskableIconUrl": "https://app.uzangapos.co.ke/icon-maskable-512.png",
+  "webManifestUrl": "https://app.uzangapos.co.ke/manifest.webmanifest",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "minSdkVersion": 21,
+  "fallbackType": "webview",
+  "features": {},
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "signingKey": {
+    "path": "./uzanga-upload.keystore",
+    "alias": "uzanga"
+  }
+}

@@ -1,0 +1,46 @@
+// Uzanga POS for Android: a Trusted Web Activity that opens https://app.uzangapos.co.ke full screen in Chrome.
+// Same accounts, data, M-Pesa, eTIMS and offline sales as the web app; every web deploy updates the app.
+plugins { id "com.android.application" }
+
+def host = "app.uzangapos.co.ke"
+def ks = System.getenv("ANDROID_KEYSTORE_FILE")   // set by CI only when the permanent key secrets exist
+
+android {
+    namespace "com.uzanga.pos"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.uzanga.pos"
+        minSdk 21
+        targetSdk 35
+        versionCode Integer.parseInt(System.getenv("VERSION_CODE") ?: "1")
+        versionName System.getenv("VERSION_NAME") ?: "1.0.0"
+        resValue "string", "app_name", "Uzanga POS"
+        resValue "string", "launcher_name", "Uzanga"
+        resValue "string", "host", host
+        resValue "string", "start_url", "https://" + host + "/?source=android"
+        // Digital Asset Links statement: lets Chrome hide the address bar once the site lists this app's key
+        resValue "string", "asset_statements", "[{ \\\"relation\\\": [\\\"delegate_permission/common.handle_all_urls\\\"], \\\"target\\\": { \\\"namespace\\\": \\\"web\\\", \\\"site\\\": \\\"https://" + host + "\\\" } }]"
+    }
+    signingConfigs {
+        if (ks) {
+            upload {
+                storeFile file(ks)
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD") ?: System.getenv("ANDROID_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            // permanent key when available; otherwise the build machine's debug key (fine for testing, not for the Play Store)
+            signingConfig ks ? signingConfigs.upload : signingConfigs.debug
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0"
+}
